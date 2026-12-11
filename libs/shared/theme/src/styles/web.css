@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@import './tokens.css';
+
+:root {
+  color-scheme: light;
+  --font-sans: var(--essi-font-sans);
+  --radius: 0.5rem;
+
+  --background: var(--app-color-surface-1-main);
+  --foreground: var(--app-color-text-1-main);
+  --card: var(--app-color-surface-1-light-03);
+  --card-foreground: var(--app-color-text-1-main);
+  --popover: var(--app-color-surface-1-light-03);
+  --popover-foreground: var(--app-color-text-1-main);
+  --primary: var(--app-color-primary-main);
+  --primary-foreground: var(--app-color-general-white-main);
+  --secondary: var(--app-color-secondary-main);
+  --secondary-foreground: var(--app-color-general-white-main);
+  --muted: var(--app-color-surface-1-dark-03);
+  --muted-foreground: var(--app-color-text-1-light-50);
+  --accent: var(--app-color-primary-light-90);
+  --accent-foreground: var(--app-color-primary-dark-50);
+  --destructive: var(--app-color-error-main);
+  --destructive-foreground: var(--app-color-general-white-main);
+  --border: var(--app-color-surface-1-dark-11);
+  --input: var(--app-color-surface-1-dark-15);
+  --ring: var(--app-color-primary-light-50);
+  --sidebar: var(--app-color-surface-1-light-03);
+  --sidebar-foreground: var(--app-color-text-1-main);
+  --sidebar-primary: var(--app-color-primary-main);
+  --sidebar-primary-foreground: var(--app-color-general-white-main);
+  --sidebar-accent: var(--app-color-primary-light-90);
+  --sidebar-accent-foreground: var(--app-color-primary-dark-50);
+  --sidebar-border: var(--app-color-surface-1-dark-08);
+  --sidebar-ring: var(--app-color-primary-light-50);
+
+  --ui-field-error-reserve: 1.25rem;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: var(--app-color-surface-0-main);
+  --foreground: var(--app-color-text-0-main);
+  --card: var(--app-color-surface-0-light-03);
+  --card-foreground: var(--app-color-text-0-main);
+  --popover: var(--app-color-surface-0-light-03);
+  --popover-foreground: var(--app-color-text-0-main);
+  --primary: var(--app-color-primary-light-25);
+  --primary-foreground: var(--app-color-general-white-main);
+  --secondary: var(--app-color-secondary-light-25);
+  --secondary-foreground: var(--app-color-general-white-main);
+  --muted: var(--app-color-surface-0-light-05);
+  --muted-foreground: var(--app-color-text-0-dark-25);
+  --accent: var(--app-color-surface-0-light-08);
+  --accent-foreground: var(--app-color-text-0-dark-05);
+  --destructive: var(--app-color-error-main);
+  --destructive-foreground: var(--app-color-general-white-main);
+  --border: var(--app-color-surface-0-light-08);
+  --input: var(--app-color-surface-0-light-11);
+  --ring: var(--app-color-primary-light-50);
+  --sidebar: var(--app-color-surface-0-light-03);
+  --sidebar-foreground: var(--app-color-text-0-main);
+  --sidebar-primary: var(--app-color-primary-light-25);
+  --sidebar-primary-foreground: var(--app-color-general-white-main);
+  --sidebar-accent: var(--app-color-surface-0-light-08);
+  --sidebar-accent-foreground: var(--app-color-text-0-main);
+  --sidebar-border: var(--app-color-surface-0-light-08);
+  --sidebar-ring: var(--app-color-primary-light-50);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}

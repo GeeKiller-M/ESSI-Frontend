@@ -1,8 +1,13 @@
 {
   "mcp": {
+    "angular-cli": {
+      "type": "local",
+      "command": ["bun", "x", "@angular/cli", "mcp"],
+      "enabled": true
+    },
     "nx-mcp": {
       "type": "local",
-      "command": ["npx", "nx", "mcp"],
+      "command": ["bun", "x", "nx", "mcp"],
       "enabled": true
     }
   }

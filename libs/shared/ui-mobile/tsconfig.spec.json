@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vitest/globals"]
+  },
+  "include": ["vitest.config.mts", "src/**/*.test.ts", "src/**/*.spec.ts"],
+  "exclude": []
+}

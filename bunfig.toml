@@ -1,0 +1,4 @@
+[install]
+# Use isolated/hoisted resolution compatible with Nx + Metro in Windows
+linker = "hoisted"
+exact = false

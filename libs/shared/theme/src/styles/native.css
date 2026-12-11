@@ -1,0 +1,21 @@
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+@import '@ng-native/tailwind/native.css';
+@import './tokens.css';
+
+@theme {
+  --color-primary: #0085db;
+  --color-primary-dark: #006bb0;
+  --color-primary-soft: #e6f4fc;
+  --color-secondary: #00897b;
+  --color-surface: #f7fafd;
+  --color-surface-card: #ffffff;
+  --color-surface-border: #d0dff0;
+  --color-text-main: #1a2e44;
+  --color-text-muted: #607d9a;
+  --color-success: #1b8755;
+  --color-warning: #e67e22;
+  --color-danger: #c0392b;
+  --color-info: #0277bd;
+  --color-note: #5e35b1;
+}

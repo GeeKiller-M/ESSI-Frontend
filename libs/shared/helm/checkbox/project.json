@@ -1,0 +1,11 @@
+{
+    "name":  "checkbox",
+    "$schema":  "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "libs/shared/helm/checkbox/src",
+    "prefix":  "hlm",
+    "projectType":  "library",
+    "tags":  [
+                 "type:ui",
+                 "platform:web"
+             ]
+}

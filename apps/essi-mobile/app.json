@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "essi-mobile",
+    "slug": "essi-mobile",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.essi.essimobile"
+    },
+    "android": {
+      "package": "com.essi.essimobile",
+      "predictiveBackGestureEnabled": false
+    },
+    "scheme": "essimobile",
+    "extra": {
+      "router": {
+        "root": "src/app"
+      }
+    },
+    "plugins": ["@ng-native/metro"]
+  }
+}

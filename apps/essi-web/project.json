@@ -1,0 +1,78 @@
+{
+  "name": "essi-web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/essi-web/src",
+  "prefix": "app",
+  "tags": ["type:app", "platform:web"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/essi-web",
+        "index": "apps/essi-web/src/index.html",
+        "browser": "apps/essi-web/src/main.ts",
+        "tsConfig": "apps/essi-web/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/essi-web/public"
+          }
+        ],
+        "styles": ["apps/essi-web/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kB",
+              "maximumError": "1MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "proxyConfig": "proxy.conf.local.json"
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "essi-web:build:production"
+        },
+        "development": {
+          "buildTarget": "essi-web:build:development"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "tsConfig": "apps/essi-web/tsconfig.spec.json",
+        "watch": false
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint apps/essi-web"
+      }
+    }
+  }
+}

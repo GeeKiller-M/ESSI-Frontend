@@ -1,0 +1,79 @@
+:root {
+  /* ============================================================ */
+  /* PALETA INSTITUCIONAL ESSI — COMPARTIDA WEB Y MOBILE          */
+  /* ============================================================ */
+
+  /* Generales */
+  --app-color-general-black-main: #000000;
+  --app-color-general-white-main: #ffffff;
+  --app-color-general-red-main: #d32f2f;
+  --app-color-general-gold-main: #f9a825;
+  --app-color-general-orange-main: #e65100;
+
+  /* Primario — Azul institucional */
+  --app-color-primary-main: #0085db;
+  --app-color-primary-dark-25: #006bb0;
+  --app-color-primary-dark-50: #004f84;
+  --app-color-primary-dark-75: #003459;
+  --app-color-primary-light-25: #33a0e3;
+  --app-color-primary-light-50: #66baeb;
+  --app-color-primary-light-75: #b3ddf5;
+  --app-color-primary-light-90: #e6f4fc;
+  --app-color-primary-light-95: #f0f8fe;
+
+  /* Secundario — Teal medico */
+  --app-color-secondary-main: #00897b;
+  --app-color-secondary-dark-25: #00695c;
+  --app-color-secondary-dark-50: #004d40;
+  --app-color-secondary-light-25: #33a99e;
+  --app-color-secondary-light-50: #80cbc4;
+  --app-color-secondary-light-75: #b2dfdb;
+  --app-color-secondary-light-90: #e0f2f1;
+
+  /* Surface 1 — Tema claro */
+  --app-color-surface-1-main: #f7fafd;
+  --app-color-surface-1-light-03: #ffffff;
+  --app-color-surface-1-dark-03: #f0f5fa;
+  --app-color-surface-1-dark-05: #e8f0f7;
+  --app-color-surface-1-dark-08: #dde8f2;
+  --app-color-surface-1-dark-11: #d0dff0;
+  --app-color-surface-1-dark-15: #c0d2e8;
+  --app-color-surface-1-dark-20: #aabfd8;
+  --app-color-surface-1-dark-25: #92aecb;
+
+  /* Surface 0 — Tema oscuro */
+  --app-color-surface-0-main: #0d1b2a;
+  --app-color-surface-0-light-03: #132235;
+  --app-color-surface-0-light-05: #182a3f;
+  --app-color-surface-0-light-08: #213854;
+  --app-color-surface-0-light-11: #2e4a6d;
+  --app-color-surface-0-light-15: #3a5a80;
+
+  /* Textos */
+  --app-color-text-1-main: #1a2e44;
+  --app-color-text-1-dark-05: #152638;
+  --app-color-text-1-light-25: #3d5570;
+  --app-color-text-1-light-50: #607d9a;
+  --app-color-text-1-light-75: #90a8bf;
+
+  --app-color-text-0-main: #ffffff;
+  --app-color-text-0-dark-05: #ebf2fa;
+  --app-color-text-0-dark-25: #bdd6ea;
+  --app-color-text-0-dark-50: #82aed2;
+
+  /* Semanticos clinicos */
+  --app-color-success-main: #1b8755;
+  --app-color-success-light-90: #e8f5ee;
+  --app-color-warning-main: #e67e22;
+  --app-color-warning-light-90: #fdf3e7;
+  --app-color-error-main: #c0392b;
+  --app-color-error-light-90: #faedec;
+  --app-color-info-main: #0277bd;
+  --app-color-info-light-90: #e3f3fa;
+  --app-color-note-main: #5e35b1;
+  --app-color-note-light-90: #ede7f6;
+
+  --essi-font-sans:
+    'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}

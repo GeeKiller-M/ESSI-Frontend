@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "dc7f943cf55ccc7bb8bf8abe88ca0ecd2a53afde",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
+      "installMode": "copy",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "angular-new-app": {
+      "commit": "dc7f943cf55ccc7bb8bf8abe88ca0ecd2a53afde",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
+      "installMode": "copy",
+      "skillPath": "angular-new-app/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "dashboard-design": {
+      "commit": "16253ae8fdb9a04c397baa3f58afc1de90b82d06",
+      "computedHash": "a3bc844cca5699ba81561cf6669d536d777f5842b03e8a8827507eaec2fe30ea",
+      "installMode": "copy",
+      "skillPath": "skills/dashboard-design/SKILL.md",
+      "source": "abdiraimov-otabek/dashboard-design-skill",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

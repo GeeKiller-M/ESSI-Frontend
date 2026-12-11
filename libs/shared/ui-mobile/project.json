@@ -1,0 +1,33 @@
+{
+  "name": "shared-ui-mobile",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/ui-mobile/src",
+  "projectType": "library",
+  "tags": ["type:ui", "platform:mobile"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "cwd": "libs/shared/ui-mobile",
+        "command": "ngc -p tsconfig.typecheck.json"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint libs/shared/ui-mobile"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "cwd": "libs/shared/ui-mobile",
+        "command": "vitest run"
+      }
+    }
+  }
+}

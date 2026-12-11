@@ -1,0 +1,11 @@
+{
+    "name":  "input",
+    "$schema":  "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "libs/shared/helm/input/src",
+    "prefix":  "hlm",
+    "projectType":  "library",
+    "tags":  [
+                 "type:ui",
+                 "platform:web"
+             ]
+}

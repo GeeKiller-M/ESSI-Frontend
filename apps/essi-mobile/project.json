@@ -1,0 +1,60 @@
+{
+  "name": "@essi/essi-mobile",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/essi-mobile",
+  "projectType": "application",
+  "tags": ["type:app", "platform:mobile"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "outputs": ["{projectRoot}/.angular-native"],
+      "options": {
+        "cwd": "apps/essi-mobile",
+        "command": "node metro.config.js && ngc -p tsconfig.json --noEmit"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "cwd": "apps/essi-mobile",
+        "command": "vitest run --project node"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "cwd": "apps/essi-mobile",
+        "command": "eslint ."
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "cwd": "apps/essi-mobile",
+        "command": "expo start"
+      },
+      "syncGenerators": ["@ng-native/nx:sync-native-modules"]
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "cwd": "apps/essi-mobile",
+        "command": "expo start"
+      }
+    },
+    "export": {
+      "syncGenerators": ["@ng-native/nx:sync-native-modules"]
+    },
+    "prebuild": {
+      "syncGenerators": ["@ng-native/nx:sync-native-modules"]
+    }
+  }
+}

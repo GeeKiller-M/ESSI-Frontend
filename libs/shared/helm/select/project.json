@@ -1,0 +1,11 @@
+{
+    "name":  "select",
+    "$schema":  "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "libs/shared/helm/select/src",
+    "prefix":  "hlm",
+    "projectType":  "library",
+    "tags":  [
+                 "type:ui",
+                 "platform:web"
+             ]
+}

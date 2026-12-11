@@ -1,0 +1,20 @@
+{
+  "extends": ["expo/tsconfig.base.json", "../../../tsconfig.base.json"],
+  "compilerOptions": {
+    "outDir": "../../../dist/out-tsc",
+    "lib": ["DOM", "ESNext"],
+    "target": "ESNext",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "customConditions": ["react-native"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "typeCheckHostBindings": false,
+    "strictDomEventTypes": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.spec.ts"]
+}

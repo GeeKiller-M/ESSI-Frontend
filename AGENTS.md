@@ -1,82 +1,129 @@
-You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
+# AGENTS.md — ESSI-Frontend (v2/v3 Monorepo)
 
-## TypeScript Best Practices
+> Contrato de arquitectura, estándares y flujo TDD obligatorio para asistentes IA y desarrolladores en `ESSI-Frontend`.
+> El repositorio origen `integracionsapessi-web` es **solo lectura** (referencia funcional para migración incremental).
 
-- Use strict type checking
-- Prefer type inference when the type is obvious
-- Avoid the `any` type; use `unknown` when type is uncertain
+---
 
-## Angular Best Practices
+## 1. Stack y Estructura del Monorepo
 
-- Always use standalone components over NgModules
-- Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
-- Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
-- Use signals for state management
-- Implement lazy loading for feature routes
-- Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
-- Use `NgOptimizedImage` for all static images.
-  - `NgOptimizedImage` does not work for inline base64 images.
+- **Gestor de paquetes:** **Bun** (`bun install`, `bun run`, `bun x`). Prohibido usar `npm`, `yarn` o `pnpm` en este repositorio.
+- **Monorepo:** Nx integrado con fronteras estrictas (`@nx/enforce-module-boundaries`):
+  - `apps/essi-web` (`platform:web`) → Angular 22 zoneless + Tailwind v4 + **Spartan UI**.
+  - `apps/essi-mobile` (`platform:mobile`) → **Angular Native (`@ng-native/*`)** + `@ng-native/tailwind` sobre Expo/Metro.
+  - `libs/shared/theme` (`@essi/theme`) → Tokens CSS y paleta oficial Essalud compartida Web + Mobile.
+  - `libs/shared/env` (`@essi/env`) → Variables tipadas generadas desde `.env` (*fail-fast*).
+  - `libs/shared/http` (`@essi/http`) → Registro global `API_ROUTES`, `provideEssiHttp`, `provideEssiQuery`, normalizador de errores y `ESSI_NOTIFIER`.
+  - `libs/shared/auth` (`@essi/auth`) → `AuthStore` con signals, `authInterceptor`, `sessionGuard`, `menuPermissionGuard`.
+  - `libs/shared/ui-web` (`@essi/shared-ui`) → Primitivos Spartan Helm + wrappers estructurales Web.
+  - `libs/shared/ui-mobile` (`@essi/shared-ui-mobile`) → Primitivos nativos reutilizables Mobile.
+  - `libs/data-access/<microservicio>` (`@essi/data-access/*`) → DTOs y `queryOptions`/`mutationOptions` por microservicio.
+  - `libs/features/<modulo>/{domain,web,mobile}` (`@essi/feature-*`) → Dominio compartido + vistas separadas Web/Mobile.
 
-## Accessibility Requirements
+---
 
-- It MUST pass all AXE checks.
-- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+## 2. Límites Duros y Nulabilidad (ESLint + TypeScript)
 
-### Components
+1. **Tamaño y complejidad:**
+   - Máximo **350 líneas por archivo** (límite duro; nunca acercarse a 400). Si crece, dividir en subcomponentes, helpers puros o archivos de dominio.
+   - Máximo **60 líneas por función** y **complejidad ciclomática ≤ 10**.
+2. **Tipado estricto y anti-`null`:**
+   - **Prohibido `any`** (`@typescript-eslint/no-explicit-any: error`). Usar `unknown` + type guards.
+   - **Prohibido `!` (non-null assertion)**.
+   - Validar siempre `null` y `undefined` de forma explícita (`strictNullChecks`, `noUncheckedIndexedAccess`, `strict-boolean-expressions`). Preferir `??` y `?.`.
+3. **Rutas e imports globales:**
+   - **Prohibido** usar rutas relativas profundas entre librerías (`../../../*`). Importar siempre con alias globales (`@essi/*`, `@spartan-ng/helm/*`).
+   - **Prohibido** hardcodear o concatenar URLs HTTP dentro de features. Toda ruta HTTP se registra en `API_ROUTES` dentro de `@essi/http` y se consume vía `@essi/data-access/*`.
+   - **Prohibido** cruzar `platform:web` con `platform:mobile`. Toda lógica compartible va en `platform:shared`.
 
-- Keep components small and focused on a single responsibility
-- Use `input()` and `output()` functions instead of decorators
-- Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
-- Use `computed()` for derived state
-- Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Prefer inline templates for small components
-- Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
-- When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
-- Do NOT use `ngClass`, use `class` bindings instead
-- Do NOT use `ngStyle`, use `style` bindings instead
-- When using external templates/styles, use paths relative to the component TS file.
+---
 
-## State Management
+## 3. Estándares Obligatorios de Angular 22 y TanStack Query
 
-- Use signals for local component state
-- Use `computed()` for derived state
-- Keep state transformations pure and predictable
-- Do NOT use `mutate` on signals, use `update` or `set` instead
+1. **TanStack Query primero (`@tanstack/angular-query`):**
+   - Todo *server state* (consultas y mutaciones HTTP) usa `injectQuery`, `injectMutation`, `createEssiQueryOptions` y `createEssiMutationOptions`.
+   - El manejo de errores y toasts ocurre globalmente en `QueryCache` / `MutationCache` de `@essi/http` (`ESSI_NOTIFIER`). **Prohibido** repetir bloques `catchError` + `toast.error` en cada componente o servicio.
+   - Usar `meta: { silentError: true }` únicamente cuando una pantalla maneje su propio banner de error inline.
+2. **Signal Forms (`@angular/forms/signals`) primero:**
+   - Todo formulario nuevo usa Signal Forms con esquemas tipados y validación reactiva basada en señales (en Mobile `<text-input [formField]="..." />` se conecta directo).
+3. **Sintaxis moderna `@` y señales:**
+   - Control flow nativo obligatorio: `@if`, `@for` (con `track`), `@switch`, `@defer`, `@let`. Nunca `*ngIf`, `*ngFor`, `*ngSwitch`, `ngClass` o `ngStyle`.
+   - Servicios singleton con `@Service()` (Angular 22) e inyección funcional con `inject()`.
+   - Entradas/salidas con `input()`, `input.required()`, `output()` y `model()`. Estado derivado con `computed()` y `linkedSignal()`.
+   - **Prohibido** escribir `standalone: true` o `ChangeDetectionStrategy.OnPush` explícitos (ya son el valor por defecto en Angular 22).
+   - **Prohibido** `@HostBinding` y `@HostListener`; usar la propiedad `host` del decorador.
 
-## Templates
+---
 
-- Keep templates simple and avoid complex logic
-- Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
-- Use the async pipe to handle observables
-- Do not assume globals like (`new Date()`) are available.
+## 4. UI Reutilizable, Arquitectura `Feature → Routes → Page` y Paleta Compartida
 
-## Services
+1. **Cero HTML crudo como contenedores o controles sueltos:**
+   - En **Web**, construir siempre sobre `@essi/shared-ui` (**Spartan UI** + `EssiPageShell`, `EssiSectionCard`, `EssiFormField`, `EssiEmptyState`). Si falta un patrón visual repetido, crear/extender un componente reutilizable en `@essi/shared-ui` antes de apilar `<div>`/`<button>`/`<input>` sueltos.
+   - En **Mobile**, construir siempre sobre `@essi/shared-ui-mobile` (`@ng-native/components` + `@ng-native/tailwind`). Recordar que los tags nativos son en minúsculas (`<view>`, `<text>`, `<pressable>`, `<text-input>`).
+2. **Paleta única `@essi/theme`:**
+   - Web y Mobile comparten los tokens de `libs/shared/theme/src/styles/tokens.css` y `ESSI_PALETTE`.
+   - **Prohibido** hardcodear colores hexadecimales (`#...`) en componentes o páginas. Usar tokens semánticos (`bg-primary`, `text-foreground`, `var(--app-color-*)`).
+3. **Arquitectura por Feature:**
+   - Cada feature expone su archivo `<feature>.routes.ts` con carga diferida (`loadComponent` / `loadChildren`), páginas delgadas `*.page.ts` (solo orquestación y layout) y subcomponentes enfocados (<350 líneas).
 
-- Design services around a single responsibility
-- Use the `providedIn: 'root'` option for singleton services
-- Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
-- Use the `inject()` function instead of constructor injection
+---
 
-<!-- nx configuration start-->
-<!-- Leave the start & end comments to automatically receive updates. -->
+## 5. Variables de Entorno `.env` (Fail-Fast)
 
-# General Guidelines for working with Nx
+- Toda configuración de entorno (URLs de microservicios, proxy local, tiempos de token) vive en `.env` (**ignorado por Git**).
+- Antes de ejecutar `serve`, `build` o `test` integral, `bun run env:sync` (`tools/scripts/sync-env.ts`) valida que `.env` exista y no tenga claves vacías; si falta algo, falla inmediatamente.
+- **Prohibido** commitear `.env`, `env.generated.ts`, `proxy.conf.local.json` o credenciales de prueba en código fuente.
 
-- For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
-- When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
-- Prefix nx commands with the workspace's package manager (e.g., `pnpm nx build`, `npm exec nx test`) - avoids using globally installed CLI
-- You have access to the Nx MCP server and its tools, use them to help the user
-- For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if unavailable.
-- NEVER guess CLI flags - always check nx_docs or `--help` first when unsure
+---
 
-## Scaffolding & Generators
+## 6. Protocolo TDD Obligatorio al Migrar o Crear un Módulo
 
-- For scaffolding tasks (creating apps, libs, project structure, setup), ALWAYS invoke the `nx-generate` skill FIRST before exploring or calling MCP tools
+Antes de escribir código funcional de cualquier módulo nuevo o migrado:
+1. **Auditar el módulo origen:** Leer la implementación equivalente en `integracionsapessi-web` e inventariar endpoints, DTOs, campos obligatorios, longitudes mínimas/máximas de caracteres, formatos (DNI, RUC, fechas, códigos CIE-10), casos límite de `null`/`undefined` y permisos de ruta.
+2. **Fase Red (Tests primero):** Crear la suite de pruebas Vitest cubriendo todos esos escenarios (campos vacíos, límites min/max de caracteres, respuestas `null`/vacías, errores HTTP 400/401/403/500, estados loading/empty/success, permisos). Ejecutar `bun x nx test <proyecto>` y confirmar que los tests **fallen** inicialmente.
+3. **Fase Green (Test por test):** Implementar `data-access`, `domain`, `routes`, `page` y subcomponentes avanzando hasta hacer pasar cada test uno por uno.
+4. **Fase Refactor y Gates:** Ejecutar `bun run check` (`env:sync` + `lint` + `test` + `build:web` + `typecheck` móvil) y verificar que ningún archivo exceda las 350 líneas.
 
-## When to use nx_docs
+---
 
-- USE for: advanced config options, unfamiliar flags, migration guides, plugin configuration, edge cases
-- DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
-- The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
+## 7. Comandos Principales
 
-<!-- nx configuration end-->
+```bash
+bun run env:sync      # Valida .env y genera env.generated.ts + proxy local
+bun run dev:web       # Levanta apps/essi-web con proxy local
+bun run dev:mobile    # Inicia Metro/Expo para apps/essi-mobile (ng-native)
+bun run build:web     # Build de produccion de apps/essi-web
+bun run lint          # ESLint estricto + boundaries en todo el monorepo
+bun run test          # Vitest en todo el monorepo
+bun run check         # Validacion completa (env + lint + test + build web + typecheck mobile)
+```
+
+---
+
+## 8. Reglas de Arquitectura Single-Viewport (App Shell Adaptativo)
+
+### 1. Escritorio (Sin scroll global por defecto)
+- El contenedor raíz del App Shell usa `h-dvh w-screen overflow-hidden` como estándar principal.
+- Evitar el scroll vertical en el `<body>`. Cuando una tabla o formulario exceda el alto disponible, el scroll debe ser **exclusivamente interno** dentro de su contenedor (`overflow-y-auto`), manteniendo fijos header, filtros y barra de acciones.
+- Para cambiar de vista o editar sin salir de la pantalla ni alargar la página:
+  - Usar **Master-Detail** (tabla compacta a la izquierda + detalle/formulario a la derecha).
+  - Usar **Slide-over Drawers / Sheets** (paneles laterales deslizables) para creación/edición en lugar de empujar contenido hacia abajo.
+  - Usar **Segmented Controls / Tabs** dentro del mismo lienzo para alternar entre "Gráficos", "Tabla" y "Formatos".
+
+### 2. Densidad y Elegancia (Anti-cliché)
+- Usar tipografía tabular (`font-variant-numeric: tabular-nums` / `tabular-nums`) en todas las tablas, montos, conteos y KPIs para alinear cifras.
+- Evitar "tarjetas dentro de tarjetas"; separar paneles con líneas finas de `1px` y contrastes sutiles de fondo en lugar de sombras pesadas.
+- Los gráficos deben ocupar espacio proporcional con contenedores responsivos sin provocar saltos de layout al cargar.
+
+### 3. Adaptación real a Móvil (`< 768px` y `apps/essi-mobile`)
+- NUNCA comprimir paneles de escritorio lado a lado ni mostrar tablas con scroll horizontal roto.
+- Convertir la navegación principal en una **Bottom Navigation Bar** (o selector de pestañas fijo arriba) para alternar limpiamente entre vistas en una sola pantalla (ej. `[Resumen | Registros | Gráficos]`).
+- Transformar las filas de tablas en **tarjetas compactas escaneables** (2-3 datos clave por fila + tap para expandir).
+- Abrir formularios y filtros complejos en **Bottom Sheets** (hojas deslizables desde abajo) con botones táctiles de al menos `44px` de alto.
+
+### 4. Criterio adaptativo (sin forzar al extremo)
+- Single-viewport es la **arquitectura objetivo por defecto**, no una restricción rígida que degrade la usabilidad o accesibilidad clínica.
+- Si un módulo o formulario extenso (ej. historia clínica completa, formatos normativos largos o pantallas con resolución muy reducida) no cabe limpiamente en un único viewport sin comprimir controles ni perder legibilidad:
+  1. Priorizar primero dividir por **tabs, acordeones colapsables, pasos o drawers/sheets**.
+  2. Si aun así el flujo lo requiere, permitir **scroll vertical limpio y controlado dentro del contenedor principal del lienzo** (evitando layouts rotos o contenido recortado).
+

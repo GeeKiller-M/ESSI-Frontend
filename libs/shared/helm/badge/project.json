@@ -1,0 +1,11 @@
+{
+    "name":  "badge",
+    "$schema":  "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "libs/shared/helm/badge/src",
+    "prefix":  "hlm",
+    "projectType":  "library",
+    "tags":  [
+                 "type:ui",
+                 "platform:web"
+             ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "shared-http",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/http/src",
+  "projectType": "library",
+  "tags": ["type:util", "platform:shared"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint libs/shared/http"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config libs/shared/http/vitest.config.mts"
+      }
+    }
+  }
+}
