@@ -5,6 +5,23 @@
 
 ---
 
+## 0. Principios de Migración, Contenido UI y Control de Alcance
+
+1. **Migración sin tocar el origen:**
+   - Todo el trabajo ocurre exclusivamente en `ESSI-Frontend`. Está **prohibido** modificar, crear o eliminar archivos en `integracionsapessi-web`.
+2. **Foco exclusivo en consumo de APIs y UI funcional:**
+   - Cada módulo migrado se limita a consumir sus APIs reales y entregar una interfaz clínica/administrativa clara para el usuario final de EsSalud.
+3. **Prohibido texto técnico o irrelevante en la UI:**
+   - **Nunca** mostrar en pantallas o tarjetas detalles técnicos, de versionado o internos: `OAuth 2.0`, `JWT`, `Token`, `v2.0`, nombres de frameworks/librerías, rutas internas (`/admission`, `/outpatient-consultation`), ni copy genérico de relleno/marketing.
+   - Evitar logos duplicados en una misma vista y evitar badges o etiquetas de bajo contraste encima de ilustraciones o imágenes.
+4. **Inspección visual previa de assets:**
+   - Antes de maquetar cualquier pantalla que use imágenes (`.webp`, logos, fondos), revisar visualmente los archivos gráficos y las capturas de referencia para respetar su proporción, protagonismo y contraste.
+5. **Alcance estricto por módulo y cambios pequeños aislados:**
+   - Trabajar **un único módulo o pantalla específica por vez** (nunca abordar migraciones generales o multimódulo en bloque).
+   - Una vez aprobado el diseño base de un módulo, las iteraciones posteriores deben ser **cambios pequeños, aislados y puntuales**. Si el usuario solicita múltiples cambios grandes o reescrituras simultáneas sobre un módulo ya definido, **detenerse**, señalar el riesgo y proponer dividirlo en ajustes pequeños verificables uno por uno.
+
+---
+
 ## 1. Stack y Estructura del Monorepo
 
 - **Gestor de paquetes:** **Bun** (`bun install`, `bun run`, `bun x`). Prohibido usar `npm`, `yarn` o `pnpm` en este repositorio.
@@ -72,17 +89,37 @@
 
 - Toda configuración de entorno (URLs de microservicios, proxy local, tiempos de token) vive en `.env` (**ignorado por Git**).
 - Antes de ejecutar `serve`, `build` o `test` integral, `bun run env:sync` (`tools/scripts/sync-env.ts`) valida que `.env` exista y no tenga claves vacías; si falta algo, falla inmediatamente.
-- **Prohibido** commitear `.env`, `env.generated.ts`, `proxy.conf.local.json` o credenciales de prueba en código fuente.
+- **Prohibido** commitear `.env`, `env.generated.ts`, `proxy.conf.local.*` o credenciales de prueba en código fuente.
 
 ---
 
-## 6. Protocolo TDD Obligatorio al Migrar o Crear un Módulo
+## 6. Protocolo Obligatorio por Módulo (Diseño Previo → TDD → Revisión Visual)
 
-Antes de escribir código funcional de cualquier módulo nuevo o migrado:
-1. **Auditar el módulo origen:** Leer la implementación equivalente en `integracionsapessi-web` e inventariar endpoints, DTOs, campos obligatorios, longitudes mínimas/máximas de caracteres, formatos (DNI, RUC, fechas, códigos CIE-10), casos límite de `null`/`undefined` y permisos de ruta.
-2. **Fase Red (Tests primero):** Crear la suite de pruebas Vitest cubriendo todos esos escenarios (campos vacíos, límites min/max de caracteres, respuestas `null`/vacías, errores HTTP 400/401/403/500, estados loading/empty/success, permisos). Ejecutar `bun x nx test <proyecto>` y confirmar que los tests **fallen** inicialmente.
-3. **Fase Green (Test por test):** Implementar `data-access`, `domain`, `routes`, `page` y subcomponentes avanzando hasta hacer pasar cada test uno por uno.
-4. **Fase Refactor y Gates:** Ejecutar `bun run check` (`env:sync` + `lint` + `test` + `build:web` + `typecheck` móvil) y verificar que ningún archivo exceda las 350 líneas.
+Antes de escribir tests o código funcional de cualquier módulo nuevo o migrado:
+
+### 0. Alineación y Diseño Previo (obligatorio antes de TDD)
+1. **Aislar el módulo:** confirmar que la solicitud corresponde a **un único módulo o pantalla específica**. Si es una petición general o abarca varios módulos, detenerse y acordar cuál se trabajará primero.
+2. **Solicitar referencia antigua:** si el usuario aún no compartió capturas de la pantalla equivalente en `integracionsapessi-web`, pedirlas antes de diseñar.
+3. **Preguntas de mejora:** preguntar explícitamente **qué se quiere conservar** de la versión actual y **qué se busca mejorar** (flujo, densidad de datos, claridad, adaptación móvil).
+4. **Plantear 2 a 3 alternativas de diseño:** presentar propuestas claras de layout, jerarquía visual y textos orientados al usuario final (sin jerga técnica ni rutas). Esperar la **elección del usuario** antes de pasar a código.
+5. **Control de iteraciones:** tras construir la opción elegida, si surgen múltiples ajustes grandes sobre el mismo módulo, detenerse y dividirlos en cambios pequeños aislados.
+
+### 1. Auditoría Técnica del Módulo Origen
+- Leer la implementación equivalente en `integracionsapessi-web` e inventariar endpoints, DTOs, campos obligatorios, longitudes mínimas/máximas de caracteres, formatos (DNI, RUC, fechas, códigos CIE-10), casos límite de `null`/`undefined` y permisos de ruta.
+
+### 2. Fase Red (Tests primero)
+- Crear la suite de pruebas Vitest cubriendo todos esos escenarios (campos vacíos, límites min/max de caracteres, respuestas `null`/vacías, errores HTTP 400/401/403/500, estados loading/empty/success, permisos).
+- Ejecutar `bun x nx test <proyecto>` y confirmar que los tests **fallen** inicialmente.
+
+### 3. Fase Green (Test por test)
+- Implementar `data-access`, `domain`, `routes`, `page` y subcomponentes de la alternativa aprobada avanzando hasta hacer pasar cada test uno por uno.
+
+### 4. Fase Refactor y Gates
+- Ejecutar `bun run check` (`env:sync` + `lint` + `test` + `build:web` + `typecheck` móvil) y verificar que ningún archivo exceda las 350 líneas.
+
+### 5. Verificación Visual Post-Implementación
+- **Automática (si la herramienta de navegador integrado está disponible):** levantar `essi-web` en local, inspeccionar visualmente la pantalla renderizada en escritorio (`1366×768`) y móvil (`390×844`) y compararla con la captura de referencia antigua (jerarquía, tamaño/protagonismo de imágenes, contraste, ausencia de jerga técnica y single-viewport) antes de dar por cerrado el módulo.
+- **Recomendación manual (si el navegador integrado no está disponible o el flujo depende de red/VPN privada inaccesible):** entregar un checklist puntual para que el usuario valide visualmente la pantalla al ejecutar `bun run dev:web`.
 
 ---
 

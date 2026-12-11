@@ -8,6 +8,10 @@ vi.mock('@essi/env', () => ({
     envMode: 'test',
     tokenAuthExpirationMin: 60,
     tokenRenewBufferMin: 5,
+    oauth: {
+      clientUser: '',
+      clientSecret: '',
+    },
     micros: {
       maestras: '/essi-maestras-api',
       admision: '/essi-admisioncitas-api',

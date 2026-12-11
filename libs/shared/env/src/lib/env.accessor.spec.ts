@@ -7,6 +7,10 @@ const MOCK_ENV: EssiEnv = {
   envMode: 'test',
   tokenAuthExpirationMin: 60,
   tokenRenewBufferMin: 5,
+  oauth: {
+    clientUser: 'test_client',
+    clientSecret: 'test_secret',
+  },
   micros: {
     maestras: 'https://api.example.test/maestras/',
     admision: '/essi-admisioncitas-api/',

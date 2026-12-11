@@ -57,6 +57,7 @@ Thumbs.db
 .env.*
 !.env.example
 proxy.conf.local.json
+proxy.conf.local.cjs
 libs/shared/env/src/lib/env.generated.ts
 
 # Expo

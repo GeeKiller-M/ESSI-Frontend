@@ -47,10 +47,10 @@
       }
     },
     "serve": {
-      "executor": "@nx/angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "options": {
-        "proxyConfig": "proxy.conf.local.json"
+        "proxyConfig": "proxy.conf.local.cjs"
       },
       "configurations": {
         "production": {

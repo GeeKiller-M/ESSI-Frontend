@@ -99,6 +99,16 @@ export default [
               onlyDependOnLibsWithTags: ['type:data-access', 'type:util'],
             },
             {
+              sourceTag: 'type:feature',
+              onlyDependOnLibsWithTags: [
+                'type:feature',
+                'type:data-access',
+                'type:ui',
+                'type:theme',
+                'type:util',
+              ],
+            },
+            {
               sourceTag: 'type:theme',
               onlyDependOnLibsWithTags: ['type:theme'],
             },
@@ -125,6 +135,7 @@ export default [
     files: ['**/*.spec.ts', '**/*.test.ts'],
     rules: {
       'max-lines-per-function': ['error', { max: 100, skipBlankLines: true, skipComments: true }],
+      complexity: ['error', 15],
     },
   },
   {

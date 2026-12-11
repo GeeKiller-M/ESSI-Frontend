@@ -1,0 +1,23 @@
+{
+  "name": "feature-auth-web",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/features/auth/web/src",
+  "projectType": "library",
+  "tags": ["type:feature", "platform:web"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint libs/features/auth/web/src"
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "buildTarget": "essi-web:build:development",
+        "tsConfig": "libs/features/auth/web/tsconfig.spec.json",
+        "watch": false
+      }
+    }
+  }
+}

@@ -13,13 +13,13 @@ function isManagedApiUrl(url: string): boolean {
   return getAllServiceBaseUrls().some((baseUrl) => cleanUrl.startsWith(baseUrl));
 }
 
-function isPublicAuthRoute(url: string): boolean {
+function isOAuthTokenEndpoint(url: string): boolean {
   const cleanUrl = normalizeUrl(url);
-  return cleanUrl === normalizeUrl(API_ROUTES.auth.login);
+  return cleanUrl === normalizeUrl(API_ROUTES.auth.oauthToken);
 }
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  if (!isManagedApiUrl(req.url) || isPublicAuthRoute(req.url)) {
+  if (!isManagedApiUrl(req.url) || isOAuthTokenEndpoint(req.url)) {
     return next(req);
   }
 

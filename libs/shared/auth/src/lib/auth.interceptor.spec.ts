@@ -12,6 +12,7 @@ vi.mock('@essi/env', () => ({
     envMode: 'test',
     tokenAuthExpirationMin: 60,
     tokenRenewBufferMin: 5,
+    oauth: { clientUser: 'client', clientSecret: 'secret' },
     micros: {
       maestras: 'https://api.example.test/maestras',
       admision: 'https://api.example.test/admision',
@@ -54,28 +55,27 @@ describe('authInterceptor', () => {
     controller.verify();
   });
 
-  it('adjunta Authorization Bearer a rutas privadas configuradas', () => {
-    store.setSession({
-      token: 'secret-jwt',
-      user: { id: '1', username: 'doc', fullName: 'Doc', role: 'MED', permissions: [] },
-    });
+  it('adjunta Bearer en getLogin, getMenuOpciones y APIs protegidas', () => {
+    store.setBearerToken('secret-jwt');
+
+    http.post('https://api.example.test/admision/v1/seguridad/getLogin', {}).subscribe();
+    const loginReq = controller.expectOne('https://api.example.test/admision/v1/seguridad/getLogin');
+    expect(loginReq.request.headers.get('Authorization')).toBe('Bearer secret-jwt');
+    loginReq.flush({});
 
     http.get('https://api.example.test/maestras/cie10').subscribe();
-    const req = controller.expectOne('https://api.example.test/maestras/cie10');
-    expect(req.request.headers.get('Authorization')).toBe('Bearer secret-jwt');
-    req.flush({});
+    const maestrasReq = controller.expectOne('https://api.example.test/maestras/cie10');
+    expect(maestrasReq.request.headers.get('Authorization')).toBe('Bearer secret-jwt');
+    maestrasReq.flush({});
   });
 
-  it('no adjunta Authorization a /auth/login ni a URLs externas', () => {
-    store.setSession({
-      token: 'secret-jwt',
-      user: { id: '1', username: 'doc', fullName: 'Doc', role: 'MED', permissions: [] },
-    });
+  it('no adjunta Authorization a /v1/auth/login ni a URLs externas', () => {
+    store.setBearerToken('secret-jwt');
 
-    http.post('https://api.example.test/admision/auth/login', {}).subscribe();
-    const loginReq = controller.expectOne('https://api.example.test/admision/auth/login');
-    expect(loginReq.request.headers.has('Authorization')).toBe(false);
-    loginReq.flush({});
+    http.post('https://api.example.test/admision/v1/auth/login', {}).subscribe();
+    const oauthReq = controller.expectOne('https://api.example.test/admision/v1/auth/login');
+    expect(oauthReq.request.headers.has('Authorization')).toBe(false);
+    oauthReq.flush({});
 
     http.get('https://external.cdn.test/file.json').subscribe();
     const extReq = controller.expectOne('https://external.cdn.test/file.json');

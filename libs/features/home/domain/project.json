@@ -1,0 +1,21 @@
+{
+  "name": "feature-home-domain",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/features/home/domain/src",
+  "projectType": "library",
+  "tags": ["type:feature", "platform:shared", "scope:home"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint libs/features/home/domain"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config libs/features/home/domain/vitest.config.mts"
+      }
+    }
+  }
+}

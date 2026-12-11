@@ -1,0 +1,23 @@
+{
+  "name": "feature-home-web",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/features/home/web/src",
+  "projectType": "library",
+  "tags": ["type:feature", "platform:web", "scope:home"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint libs/features/home/web/src"
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "buildTarget": "essi-web:build:development",
+        "tsConfig": "libs/features/home/web/tsconfig.spec.json",
+        "watch": false
+      }
+    }
+  }
+}

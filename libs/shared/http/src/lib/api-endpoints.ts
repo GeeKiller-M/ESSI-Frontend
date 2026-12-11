@@ -19,47 +19,38 @@ export function buildApiUrl(
 
 export interface EssiApiRoutes {
   readonly auth: {
+    readonly oauthToken: string;
     readonly login: string;
-    readonly refresh: string;
     readonly logout: string;
-    readonly profile: string;
   };
-  readonly maestras: {
-    readonly base: string;
+  readonly security: {
+    readonly menuOptions: (codPerfil: string, codUsuario: string) => string;
   };
-  readonly admision: {
-    readonly base: string;
-  };
-  readonly consultaExterna: {
-    readonly base: string;
-  };
-  readonly hospitalizacion: {
-    readonly base: string;
-  };
-  readonly farmacia: {
-    readonly base: string;
-  };
-  readonly ayudaDx: {
-    readonly base: string;
-  };
-  readonly emergencia: {
-    readonly base: string;
-  };
-  readonly integracion: {
-    readonly base: string;
-  };
-  readonly storage: {
-    readonly base: string;
-  };
+  readonly maestras: { readonly base: string };
+  readonly admision: { readonly base: string };
+  readonly consultaExterna: { readonly base: string };
+  readonly hospitalizacion: { readonly base: string };
+  readonly farmacia: { readonly base: string };
+  readonly ayudaDx: { readonly base: string };
+  readonly emergencia: { readonly base: string };
+  readonly integracion: { readonly base: string };
+  readonly storage: { readonly base: string };
 }
 
 export function createApiRoutes(env: EssiEnv = ESSI_ENV): EssiApiRoutes {
   return {
     auth: {
-      login: buildApiUrl('admision', '/auth/login', env),
-      refresh: buildApiUrl('admision', '/auth/refresh', env),
-      logout: buildApiUrl('admision', '/auth/logout', env),
-      profile: buildApiUrl('admision', '/auth/profile', env),
+      oauthToken: buildApiUrl('admision', '/v1/auth/login', env),
+      login: buildApiUrl('admision', '/v1/seguridad/getLogin', env),
+      logout: buildApiUrl('admision', '/v1/auth/logout', env),
+    },
+    security: {
+      menuOptions: (codPerfil: string, codUsuario: string) =>
+        buildApiUrl(
+          'admision',
+          `/v1/seguridad/getMenuOpciones/${encodeURIComponent(codPerfil)}/${encodeURIComponent(codUsuario)}`,
+          env,
+        ),
     },
     maestras: { base: getServiceBaseUrl('maestras', env) },
     admision: { base: getServiceBaseUrl('admision', env) },
